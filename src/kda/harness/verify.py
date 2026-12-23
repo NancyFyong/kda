@@ -261,8 +261,8 @@ class VerifyContext:
     inputs: tuple[Any, ...] | None = None
     input_names: tuple[str, ...] | None = None
     entry: Mapping[str, Any] | None = None
-    all_refs: Mapping[str, Any] = MappingProxyType({})
-    aux: Mapping[str, Any] = MappingProxyType({})
+    all_refs: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
+    aux: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
     is_rebind: bool = False
     perturbed_rebind: bool = False
     _stats: dict | None = field(default=None, compare=False, repr=False)
